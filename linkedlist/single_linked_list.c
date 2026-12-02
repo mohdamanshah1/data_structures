@@ -32,7 +32,7 @@ int main()
 	Node* list1 = NULL;
 	for (int i = 0; i < 10; i++)
 	{
-		insert_at_end(&list1, i + 1);
+		insert_at_end(&list1, i );
 		print_list(list1);
 	}
 
@@ -68,7 +68,7 @@ bool validate_before_insertion(Node** head, int position)
 		return false;
 	}
 
-	if (position < 1)
+	if (position < 0)
 	{
 		return false;
 	}
@@ -88,7 +88,7 @@ bool validate_before_deletion(Node** head, int position)
 		return false;
 	}
 
-	if (position < 1)
+	if (position < 0)
 	{
 		return false;
 	}
@@ -98,7 +98,7 @@ bool validate_before_deletion(Node** head, int position)
 
 bool insert_at_beginning(Node** head, int value)
 {
-	bool is_valid = validate_before_insertion(head, 1);
+	bool is_valid = validate_before_insertion(head, 0);
 
 	if (is_valid == false)
 		return false;
@@ -164,7 +164,7 @@ bool insert_at(Node** head, int value, int position)
 		return true;
 	}
 
-	if (position == 1)
+	if (position == 0)
 	{
 		Node* new_node = return_new_node();
 		new_node->value = value;
@@ -175,7 +175,7 @@ bool insert_at(Node** head, int value, int position)
 
 	// traverser to end or till just before required position
 	Node* ptr = *head;
-	int index = 2;
+	int index = 1;
 	position--;
 
 	while (ptr->next != NULL && index <= position)
@@ -194,7 +194,7 @@ bool insert_at(Node** head, int value, int position)
 
 bool delete_at_beginning(Node** head)
 {
-	bool is_valid = validate_before_deletion(head, 1);
+	bool is_valid = validate_before_deletion(head, 0);
 
 	if (is_valid == false)
 		return false;
@@ -238,7 +238,7 @@ bool delete_at(Node** head, int position)
 	if (is_valid == false)
 		return false;
 
-	if (position == 1)
+	if (position == 0)
 	{
 		Node* temp = *head;
 		(*head) = (*head)->next;

@@ -65,3 +65,16 @@ bool insert_at_beginning(DNode **head_ref, int value)
     (*head_ref) = new_node;
     return true;
 }
+
+bool insert_at_end(DNode** head, int value)
+{
+    if(!val8date_insertion(head))
+        return false;
+
+    DNode* new_node = create_node(value, NULL, NULL);
+    if(new_node == NULL)
+        return false;
+
+
+
+}
