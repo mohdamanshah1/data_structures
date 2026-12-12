@@ -157,6 +157,37 @@ bool delete_at_end(DNode **head)
     return true;
 }
 
+bool delete_at_index(DNode **head, int index)
+{
+	if(head == NULL || *head == NULL || index < 0)
+		return false;
+
+    DNode *curr = *head;
+    DNode *prev = NULL;
+
+    while(curr != NULL && index > 0)
+    {
+        prev = curr;
+        curr = curr->next_node;
+        index--;
+    }       
+
+    if(curr == NULL)
+        return false;
+
+    if(prev != NULL)
+        prev->next_node = curr->next_node;
+    else
+        *head = curr->next_node;
+
+    if(curr->next_node != NULL)
+        curr->next_node->previous_node = prev;
+
+    free(curr);
+    return true;
+}
+
+
 int main()
 {
     DNode *list = create_node(23, NULL, NULL);
@@ -166,7 +197,8 @@ int main()
     insert_at_index(&list,2,56);
     insert_at_index(&list,2,57);
     print_list(list);    
-    
+    delete_at_index(&list, 3);
+    print_list(list);
 
     return 0;
 }
