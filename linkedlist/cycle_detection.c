@@ -35,7 +35,7 @@ void cycle_detection()
     
     dnode *slower = l1, *faster = l1;
 
-    while(faster != NULL && faster->next != NULL);
+    while(faster != NULL && faster->next != NULL)
     {
         slower = slower->next;
         faster = faster->next->next;
@@ -45,8 +45,8 @@ void cycle_detection()
             return;
         }
     }
-    printf("No Cycle detected\n");
 
+    printf("No Cycle detected\n");
 }
 
 int main()
